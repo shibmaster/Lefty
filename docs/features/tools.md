@@ -1,6 +1,6 @@
 # Tools
 
-**Last verified:** 2026-08-09
+**Last verified:** 2026-12-07
 
 Kai's tools feature allows the AI to execute external functions during conversations — web search, notifications, calendar events, shell commands, memory operations, and more. Tools are defined with a schema, executed with safety guards, and managed through per-tool toggles in settings.
 
@@ -74,6 +74,7 @@ After a reply or a newly composed email is sent, a copy of the outgoing message 
 |---|---|---|
 | `send_notification` | Send a push notification to the device | Enabled |
 | `create_calendar_event` | Create a calendar event on the device | Enabled |
+| `get_gps_location` | Get the phone's current GPS location (lat/lon, accuracy, fix time). Asks for location permission on first use; prefers a recent last-known fix and requests a fresh one (up to 15 s) when it is stale | Enabled |
 | `set_alarm` | Set an alarm or countdown timer | Enabled |
 | `execute_shell_command` | Execute a shell command on the device | Disabled |
 | `ssh_configure_host` | Register a named SSH host alias for the Linux sandbox so subsequent shell calls can use `ssh <alias>`. Rides along whenever the sandbox is installed and enabled. SSH multiplexing (ControlMaster) is intentionally not enabled — Android blocks the `link()` syscall OpenSSH uses for control sockets, so every `ssh` call does a full TCP and authentication handshake. | Disabled |
@@ -282,6 +283,7 @@ The interactive-mode top bar shows only the static title — loading is surfaced
 | `composeApp/src/androidMain/.../Platform.android.kt` | Android tool gating and the Android definition list |
 | `composeApp/src/androidMain/.../tools/SendNotificationTool.kt` | Android notification-posting tool |
 | `composeApp/src/androidMain/.../tools/CreateCalendarEventTool.kt` | Android calendar-event tool |
+| `composeApp/src/androidMain/.../tools/GetGpsLocationTool.kt` | Android GPS location tool (LocationManager, last-known + fresh fix) |
 | `composeApp/src/androidMain/.../tools/SetAlarmTool.kt` | Android alarm / countdown-timer tool |
 | `composeApp/src/androidMain/.../sandbox/LinuxSandboxManager.kt` | Sandbox lifecycle, setup, proot management |
 | `composeApp/src/androidMain/.../sandbox/ProotExecutor.kt` | Proot command building and execution |

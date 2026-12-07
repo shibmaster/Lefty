@@ -31,6 +31,9 @@ enum class AppPermission {
 
     /** Microphone access for voice messages and talk mode. */
     RECORD_AUDIO,
+
+    /** Fine (GPS) and coarse (network) location for the GPS location tool. */
+    LOCATION,
 }
 
 /**

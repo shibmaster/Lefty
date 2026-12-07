@@ -10,6 +10,9 @@
    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
    <!-- Voice messages and talk mode (speech is recognized by the chat model itself). -->
    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+   <!-- GPS location tool: fine (GPS) + coarse (network) so a fix is available indoors too. -->
+   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
    <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>

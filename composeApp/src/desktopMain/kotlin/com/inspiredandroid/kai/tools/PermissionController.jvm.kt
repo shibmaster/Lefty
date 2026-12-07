@@ -16,6 +16,9 @@ internal actual fun platformHasPermission(permission: AppPermission): Boolean = 
 
     // Desktop doesn't gate local network access.
     AppPermission.LOCAL_NETWORK -> true
+
+    // No location services on desktop.
+    AppPermission.LOCATION -> false
 }
 
 internal actual fun platformCanRequest(permission: AppPermission): Boolean = false

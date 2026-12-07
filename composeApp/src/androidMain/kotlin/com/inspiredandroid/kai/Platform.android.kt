@@ -31,6 +31,7 @@ import com.inspiredandroid.kai.tools.AppPermission
 import com.inspiredandroid.kai.tools.CalendarRepository
 import com.inspiredandroid.kai.tools.CommonTools
 import com.inspiredandroid.kai.tools.CreateCalendarEventTool
+import com.inspiredandroid.kai.tools.GetGpsLocationTool
 import com.inspiredandroid.kai.tools.NotificationHelper
 import com.inspiredandroid.kai.tools.NotificationTools
 import com.inspiredandroid.kai.tools.OpenFileTool
@@ -174,6 +175,7 @@ actual fun getPlatformToolDefinitions(): List<ToolInfo> = CommonTools.commonTool
     listOf(
         SendNotificationTool.toolInfo,
         CreateCalendarEventTool.toolInfo,
+        GetGpsLocationTool.toolInfo,
         SetAlarmTool.toolInfo,
         OpenFileTool.toolInfo,
         ShellCommandTool.toolInfo,
@@ -206,6 +208,12 @@ actual fun getAvailableTools(): List<Tool> {
             val calendarPermissionController: PermissionController =
                 KoinJavaComponent.get(PermissionController::class.java, permissionQualifier(AppPermission.CALENDAR))
             add(CreateCalendarEventTool.create(CalendarRepository(context, calendarPermissionController)))
+        }
+
+        if (appSettings.isToolEnabled(GetGpsLocationTool.ID)) {
+            val locationPermissionController: PermissionController =
+                KoinJavaComponent.get(PermissionController::class.java, permissionQualifier(AppPermission.LOCATION))
+            add(GetGpsLocationTool.create(locationPermissionController))
         }
 
         if (appSettings.isToolEnabled(SetAlarmTool.ID)) {

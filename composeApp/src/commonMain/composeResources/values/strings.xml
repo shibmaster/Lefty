@@ -168,6 +168,8 @@
     <string name="tool_send_notification_description">Send a push notification to the device</string>
     <string name="tool_create_calendar_event_name">Create Calendar Event</string>
     <string name="tool_create_calendar_event_description">Create a calendar event on the user's device</string>
+    <string name="tool_get_gps_location_name">Get GPS Location</string>
+    <string name="tool_get_gps_location_description">Get the phone's current GPS location (latitude, longitude, accuracy)</string>
     <string name="tool_set_alarm_name">Set Alarm</string>
     <string name="tool_set_alarm_description">Set an alarm or countdown timer on the device</string>
     <string name="tool_open_file_name">Open File</string>

@@ -52,6 +52,13 @@ private fun permissionsFor(permission: AppPermission): Array<String> = when (per
     }
 
     AppPermission.RECORD_AUDIO -> arrayOf(Manifest.permission.RECORD_AUDIO)
+
+    // FINE grants the GPS fix, COARSE the network-level fallback; both must be granted
+    // for getLastKnownLocation/requestLocationUpdates to return anything useful.
+    AppPermission.LOCATION -> arrayOf(
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+    )
 }
 
 private val androidContext: Context by inject(Context::class.java)
