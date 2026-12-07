@@ -31,8 +31,15 @@ interface SystemStt {
     /**
      * Listens for one utterance and suspends until the system ends it ([SystemSttResult.Success]
      * or [SystemSttResult.NoSpeech]), [cancel], or [maxDurationMs].
+     *
+     * When [vad] is given, its [VadConfig.silenceMs] is passed to the platform recognizer as the
+     * complete-silence length that ends an utterance, so the user's talk-mode pause setting
+     * controls the cut-off instead of the recognizer's built-in (much shorter) timeout.
      */
-    suspend fun transcribe(maxDurationMs: Long = DEFAULT_MAX_DURATION_MS): SystemSttResult
+    suspend fun transcribe(
+        vad: VadConfig? = null,
+        maxDurationMs: Long = DEFAULT_MAX_DURATION_MS,
+    ): SystemSttResult
 
     /** Ends the running session and discards it. */
     fun cancel()
@@ -49,7 +56,7 @@ expect fun createSystemStt(): SystemStt
 internal class UnsupportedSystemStt : SystemStt {
     override fun isSupported(): Boolean = false
     override val level: StateFlow<Float> = kotlinx.coroutines.flow.MutableStateFlow(0f)
-    override suspend fun transcribe(maxDurationMs: Long): SystemSttResult =
+    override suspend fun transcribe(vad: VadConfig?, maxDurationMs: Long): SystemSttResult =
         SystemSttResult.Failed(UnsupportedOperationException("System speech recognition is not supported on this platform"))
     override fun cancel() = Unit
 }
