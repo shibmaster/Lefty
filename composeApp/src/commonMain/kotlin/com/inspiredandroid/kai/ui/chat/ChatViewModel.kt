@@ -705,8 +705,9 @@ class ChatViewModel(
                     val startsBefore = speechStarts.value
                     var sent = false
                     if (dataRepository.isSystemSttEnabled()) {
-                        // One recognition session per turn; the system ends it when you stop talking.
-                        val transcript = when (val result = systemStt.transcribe()) {
+                        // One recognition session per turn; the user's talk-mode pause setting is
+                        // passed through so the system waits that long of silence before ending.
+                        val transcript = when (val result = systemStt.transcribe(vad = VadConfig(silenceMs = dataRepository.getTalkSilenceMs()))) {
                             is SystemSttResult.Success -> result.text
 
                             is SystemSttResult.Failed -> {

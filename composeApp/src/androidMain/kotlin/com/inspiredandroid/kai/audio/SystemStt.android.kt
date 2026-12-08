@@ -40,7 +40,7 @@ private class AndroidSystemStt : SystemStt {
         active?.stopListening()
     }
 
-    override suspend fun transcribe(maxDurationMs: Long): SystemSttResult = withContext(Dispatchers.Main) {
+    override suspend fun transcribe(vad: VadConfig?, maxDurationMs: Long): SystemSttResult = withContext(Dispatchers.Main) {
         cancelRequested = false
         val recognizer = SpeechRecognizer.createSpeechRecognizer(context)
         active = recognizer
@@ -96,6 +96,15 @@ private class AndroidSystemStt : SystemStt {
                         putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                         putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
                         putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
+                        // Let the user's talk-mode pause setting control how long a silence ends
+                        // the utterance; without this the recognizer cuts off after its own
+                        // built-in (much shorter) silence timeout.
+                        vad?.let {
+                            putExtra(
+                                RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,
+                                it.silenceMs.toInt(),
+                            )
+                        }
                     }
                     try {
                         recognizer.startListening(intent)
