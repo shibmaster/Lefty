@@ -5,6 +5,7 @@ import android.content.Context
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.os.Looper
 import com.inspiredandroid.kai.network.tools.Tool
 import com.inspiredandroid.kai.network.tools.ToolInfo
 import com.inspiredandroid.kai.network.tools.ToolSchema
@@ -79,8 +80,10 @@ object GetGpsLocationTool {
                 val listener = LocationListener { location ->
                     if (cont.isActive) cont.resume(location)
                 }
+                // The 4-arg overload builds a Handler on the *calling* thread, which has no
+                // Looper here (tools run on coroutine workers) — pin the callbacks to the main looper.
                 val providers = manager.getProviders(true)
-                providers.forEach { manager.requestLocationUpdates(it, 0L, 0f, listener) }
+                providers.forEach { manager.requestLocationUpdates(it, 0L, 0f, listener, Looper.getMainLooper()) }
                 cont.invokeOnCancellation {
                     providers.forEach { runCatching { manager.removeUpdates(listener) } }
                 }
