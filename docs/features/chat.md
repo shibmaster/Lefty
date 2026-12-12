@@ -1,6 +1,6 @@
 # Chat & Conversations
 
-**Last verified:** 2026-12-07
+**Last verified:** 2026-12-12
 
 Kai's chat system manages the message history, conversation persistence, file attachments, and speech output. Conversations are service-independent — switching providers does not affect which conversation is loaded or restored. Multiple conversations are persisted and browsable via a history sheet.
 
@@ -130,7 +130,7 @@ Speech is recognised by a model, not by the platform's speech recognizer — eit
 - Remote speech is split into sentence chunks (a short first chunk, then up to ~360 characters) and pipelined, so the next chunk is synthesized while the current one plays and long replies start speaking after their first sentence
 - If the remote endpoint fails mid-message, the rest of that message is read with the phone's voice. Stopping (top-bar toggle, play button, mic, leaving talk mode) cancels synthesis and playback
 
-- Toggle in the top bar enables auto-play of new assistant messages
+- Toggle in the top bar enables auto-play of new assistant messages; the toggle is live — the auto-play effect reads the flag from each state emission (not a value captured at composition), so turning it on mid-chat affects the very next reply
 - Per-message play button on assistant messages
 - Markdown is stripped before speaking
 - Speech uses the engine the user selected in the platform's system speech settings, so third-party engines are honoured; on Android, Google's engine is only used as a fallback when the system default cannot start

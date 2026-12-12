@@ -698,22 +698,26 @@ private fun ChatModeScreen(
                                     // without this gate drop(1) would let the restore through and
                                     // re-speak the last answer whenever the process was killed.
                                     .filter { !it.isRestoring }
-                                    .map { it.history }
-                                    .distinctUntilChanged { a, b -> a.size == b.size }
+                                    // Read the flags from the emission, not from the `uiState` captured at
+                                    // composition: this effect runs once per composition (keyed on Unit), so a
+                                    // captured value would be frozen and mid-session toggles of speech output
+                                    // / read-thinking-aloud would be invisible until a new session.
+                                    .distinctUntilChanged { a, b -> a.history.size == b.history.size }
                                     .drop(1) // skip the history already visible at composition
-                                    .collect { history ->
+                                    .collect { state ->
+                                        val history = state.history
                                         if (history.isEmpty()) return@collect
                                         val lastMessage = history.last()
-                                        if (uiState.isSpeechOutputEnabled && lastMessage.isAutoSpoken()) {
+                                        if (state.isSpeechOutputEnabled && lastMessage.isAutoSpoken()) {
                                             componentScope.launch(getBackgroundDispatcher()) {
                                                 textToSpeech?.stop()
-                                                uiState.actions.setIsSpeaking(true, lastMessage.id)
+                                                state.actions.setIsSpeaking(true, lastMessage.id)
                                                 try {
                                                     textToSpeech?.say(
                                                         speechTextFor(
                                                             answer = lastMessage.content.toSpeakableText(),
                                                             thinking = history.thinkingFor(lastMessage).map { it.toSpeakableText() },
-                                                            includeThinking = uiState.readThinkingAloud,
+                                                            includeThinking = state.readThinkingAloud,
                                                         ),
                                                     )
                                                 } catch (_: TextToSpeechSynthesisInterruptedError) {
@@ -721,7 +725,7 @@ private fun ChatModeScreen(
                                                 } catch (_: Exception) {
                                                     // Handle TTS errors gracefully (service failure, audio issues, etc.)
                                                 } finally {
-                                                    uiState.actions.setIsSpeaking(false, lastMessage.id)
+                                                    state.actions.setIsSpeaking(false, lastMessage.id)
                                                 }
                                             }
                                         }
